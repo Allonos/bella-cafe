@@ -12,8 +12,8 @@
   --color-espresso-50: rgba(62, 39, 35, 0.5);
   --color-danger: #d4183d;
 
-  --font-heading: "Playfair Display", Georgia, serif;
-  --font-body: "Lato", "Helvetica Neue", Arial, sans-serif;
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body: 'Lato', 'Helvetica Neue', Arial, sans-serif;
 
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
@@ -137,6 +137,14 @@ svg {
   max-width: 100%;
   height: auto;
 }
+.is-hidden {
+  display: none !important;
+}
+
+.no-scroll {
+  overflow: hidden;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -217,6 +225,8 @@ svg {
   gap: 5px;
   cursor: pointer;
   padding: 4px;
+  background: none;
+  border: 0;
 }
 
 .burger__line {
@@ -291,6 +301,8 @@ svg {
   color: var(--color-cream);
   cursor: pointer;
   padding: 4px;
+  background: none;
+  border: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -335,8 +347,7 @@ svg {
   width: 100%;
   min-height: 600px;
   background-image:
-    linear-gradient(var(--color-espresso-50), var(--color-brown-mid)),
-    url("./assets/photo2.jpeg");
+    linear-gradient(var(--color-espresso-50), var(--color-brown-mid)), url('./assets/photo2.jpeg');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -587,6 +598,10 @@ svg {
   text-transform: uppercase;
   color: var(--color-gold);
   margin-bottom: 20px;
+}
+
+.footer__col {
+  font-style: normal;
 }
 
 .footer__links {
@@ -1008,6 +1023,20 @@ a.contact__info-text:hover {
 .contact__textarea {
   resize: vertical;
   min-height: 140px;
+}
+
+.contact__status {
+  display: none;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-beige-light);
+  color: var(--color-espresso);
+  font-weight: var(--font-semi);
+}
+
+.contact__status.is-visible {
+  display: block;
 }
 
 .contact__error {

@@ -3,30 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="styles.css" />
-    <title>Bella Café - Contact</title>
+    <link rel="stylesheet" href="../styles.css" />
+    <title>Bella Café - Gallery</title>
   </head>
-  <body>
+  <body data-page="gallery">
     <header class="header">
-      <div
+      <button
+        type="button"
         class="header__burger"
         id="burger"
         aria-label="Open navigation menu"
         aria-expanded="false"
         aria-controls="navSidebar"
-        role="button"
-        tabindex="0"
       >
-        <div class="burger__line"></div>
-        <div class="burger__line"></div>
-        <div class="burger__line"></div>
-      </div>
+        <span class="burger__line"></span>
+        <span class="burger__line"></span>
+        <span class="burger__line"></span>
+      </button>
 
-      <a
-        href="index.html"
-        class="header__logo"
-        aria-label="Bella Café – go to homepage"
-      >
+      <a href="../index.html" class="header__logo" aria-label="Bella Café – go to homepage">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           width="24"
@@ -52,30 +47,25 @@
 
       <nav class="header__nav" aria-label="Primary navigation">
         <ul class="header__nav-list" role="list">
-          <li><a href="index.html" class="header__nav-link">Home</a></li>
+          <li><a href="../index.html" class="header__nav-link">Home</a></li>
           <li><a href="menu.html" class="header__nav-link">Menu</a></li>
           <li><a href="about.html" class="header__nav-link">About Us</a></li>
-          <li><a href="gallery.html" class="header__nav-link">Gallery</a></li>
           <li>
             <a
-              href="contact.html"
+              href="gallery.html"
               class="header__nav-link header__nav-link--active"
               aria-current="page"
-              >Contact</a
+              >Gallery</a
             >
           </li>
+          <li><a href="contact.html" class="header__nav-link">Contact</a></li>
         </ul>
       </nav>
     </header>
 
     <div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
 
-    <nav
-      class="nav-sidebar"
-      id="navSidebar"
-      aria-label="Mobile navigation"
-      aria-hidden="true"
-    >
+    <nav class="nav-sidebar" id="navSidebar" aria-label="Mobile navigation" aria-hidden="true">
       <div class="nav-sidebar__header">
         <div class="nav-sidebar__brand" aria-hidden="true">
           <svg
@@ -125,208 +115,55 @@
         </button>
       </div>
       <ul class="nav-sidebar__list" role="list">
-        <li><a href="index.html" class="nav-sidebar__link">Home</a></li>
+        <li><a href="../index.html" class="nav-sidebar__link">Home</a></li>
         <li><a href="menu.html" class="nav-sidebar__link">Menu</a></li>
         <li><a href="about.html" class="nav-sidebar__link">About Us</a></li>
-        <li><a href="gallery.html" class="nav-sidebar__link">Gallery</a></li>
         <li>
           <a
-            href="contact.html"
+            href="gallery.html"
             class="nav-sidebar__link nav-sidebar__link--active"
             aria-current="page"
-            >Contact</a
+            >Gallery</a
           >
         </li>
+        <li><a href="contact.html" class="nav-sidebar__link">Contact</a></li>
       </ul>
     </nav>
 
+    <h1 class="sr-only">Bella Café — Gallery</h1>
+
     <main>
-      <h1 class="sr-only">Bella Café — Contact</h1>
+      <section class="gallery">
+        <div class="section__header">
+          <h2 class="section__title">Our Gallery</h2>
+          <p class="section__subtitle">A glimpse into the Bella Café experience</p>
+        </div>
 
-      <section class="contact" aria-labelledby="contact-heading">
-        <header class="contact__header">
-          <h2 id="contact-heading" class="section__title">Visit Us</h2>
-          <p class="section__subtitle">We'd love to hear from you</p>
-        </header>
-
-        <div class="contact__body">
-          <address class="contact__info-col">
-            <ul class="contact__info-list" role="list">
-              <li class="contact__info-item">
-                <div class="contact__info-icon" aria-hidden="true">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                    focusable="false"
-                  >
-                    <path
-                      d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"
-                    />
-                    <circle cx="12" cy="10" r="3" />
-                  </svg>
-                </div>
-                <a
-                  href="https://www.google.com/maps/place/TSU+11th+Building+(Ganivi)/@41.7169702,44.7189763,17z"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="contact__info-text"
-                >
-                  123 Coffee Street, Bean City, CA 90210
-                </a>
-              </li>
-              <li class="contact__info-item">
-                <div class="contact__info-icon" aria-hidden="true">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                    focusable="false"
-                  >
-                    <path
-                      d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"
-                    />
-                  </svg>
-                </div>
-                <a href="tel:+11234567890" class="contact__info-text"
-                  >(123) 456-7890</a
-                >
-              </li>
-              <li class="contact__info-item">
-                <div class="contact__info-icon" aria-hidden="true">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                    focusable="false"
-                  >
-                    <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
-                    <rect x="2" y="4" width="20" height="16" rx="2" />
-                  </svg>
-                </div>
-                <a href="mailto:info@bellacafe.com" class="contact__info-text"
-                  >info@bellacafe.com</a
-                >
-              </li>
-              <li class="contact__info-item">
-                <div class="contact__info-icon" aria-hidden="true">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                    focusable="false"
-                  >
-                    <circle cx="12" cy="12" r="10" />
-                    <path d="M12 6v6l4 2" />
-                  </svg>
-                </div>
-                <span class="contact__info-text">
-                  <time>Everyday: 8am – 10pm</time>
-                </span>
-              </li>
-            </ul>
-
-            <a
-              href="https://www.google.com/maps/place/TSU+11th+Building+(Ganivi)/@41.7169702,44.7189763,17z"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Open Bella Café location in Google Maps"
-            >
-              <img
-                class="contact__map"
-                src="./assets/Location.png"
-                alt="Map showing Bella Café at 123 Coffee Street, Bean City"
-                width="600"
-                height="400"
-                loading="lazy"
-              />
-            </a>
-          </address>
-
-          <section>
-            <h2 id="contact-form-heading" class="contact__form-title">
-              Send Us a Message
-            </h2>
-            <form class="contact__form" id="contactForm" novalidate>
-              <p id="form-status" class="sr-only"></p>
-
-              <div class="contact__form-group">
-                <label class="contact__label" for="contactName">
-                  Name <span aria-hidden="true">*</span>
-                  <span class="sr-only">(required)</span>
-                </label>
-                <input
-                  class="contact__input"
-                  type="text"
-                  id="contactName"
-                  name="name"
-                  placeholder="Your name"
-                />
-                <span class="contact__error" id="nameError"></span>
-              </div>
-
-              <div class="contact__form-group">
-                <label class="contact__label" for="contactEmail">
-                  Email <span aria-hidden="true">*</span>
-                  <span class="sr-only">(required)</span>
-                </label>
-                <input
-                  class="contact__input"
-                  type="email"
-                  id="contactEmail"
-                  name="email"
-                  placeholder="your@email.com"
-                />
-                <span class="contact__error" id="emailError"></span>
-              </div>
-
-              <div class="contact__form-group">
-                <label class="contact__label" for="contactMessage">
-                  Message <span aria-hidden="true">*</span>
-                  <span class="sr-only">(required)</span>
-                </label>
-                <textarea
-                  class="contact__input contact__textarea"
-                  id="contactMessage"
-                  name="message"
-                  placeholder="Write your message..."
-                ></textarea>
-                <span class="contact__error" id="messageError"></span>
-              </div>
-
-              <button type="submit" class="btn btn--primary btn--submit">
-                Send Message
-              </button>
-            </form>
-          </section>
+        <div class="gallery__grid">
+          <div class="gallery__item img-zoom-wrap">
+            <img src="../assets/food1.jpg" alt="Avocado Toast" />
+          </div>
+          <div class="gallery__item gallery__item--wide img-zoom-wrap">
+            <img src="../assets/ourStoryImg.jpeg" alt="Café interior" />
+          </div>
+          <div class="gallery__item gallery__item--wide img-zoom-wrap">
+            <img src="../assets/photo2.jpeg" alt="Café atmosphere" />
+          </div>
+          <div class="gallery__item img-zoom-wrap">
+            <img src="../assets/drinks3.jpeg" alt="Iced Mocha" />
+          </div>
+          <div class="gallery__item img-zoom-wrap">
+            <img src="../assets/drinks4.jpeg" alt="Matcha Latte" />
+          </div>
+          <div class="gallery__item gallery__item--wide img-zoom-wrap">
+            <img src="../assets/food3.jpg" alt="Breakfast Bowl" />
+          </div>
+          <div class="gallery__item gallery__item--wide img-zoom-wrap">
+            <img src="../assets/food4.jpg" alt="Eggs Benedict" />
+          </div>
+          <div class="gallery__item img-zoom-wrap">
+            <img src="../assets/desserts3.jpeg" alt="Crème Brûlée" />
+          </div>
         </div>
       </section>
     </main>
@@ -334,11 +171,7 @@
     <footer class="footer">
       <div class="footer__grid">
         <div class="footer__brand">
-          <a
-            href="index.html"
-            class="footer__logo"
-            aria-label="Bella Café – go to homepage"
-          >
+          <a href="../index.html" class="footer__logo" aria-label="Bella Café – go to homepage">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="24"
@@ -361,19 +194,17 @@
             </svg>
             <span class="footer__logo-text">Bella Café</span>
           </a>
-          <p class="footer__tagline">
-            Serving the finest coffee and cuisine with love since 2016
-          </p>
+          <p class="footer__tagline">Serving the finest coffee and cuisine with love since 2016</p>
         </div>
 
         <nav class="footer__col" aria-label="Footer navigation">
           <h3 class="footer__col-title">Quick Links</h3>
           <ul class="footer__links" role="list">
-            <li><a href="index.html">Home</a></li>
+            <li><a href="../index.html">Home</a></li>
             <li><a href="menu.html">Menu</a></li>
             <li><a href="about.html">About Us</a></li>
-            <li><a href="gallery.html">Gallery</a></li>
-            <li><a href="contact.html" aria-current="page">Contact</a></li>
+            <li><a href="gallery.html" aria-current="page">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
           </ul>
         </nav>
 
@@ -386,9 +217,7 @@
               href="https://www.google.com/maps/place/TSU+11th+Building+(Ganivi)/@41.7169702,44.7189763,17z"
               >123 Coffee Street, Bean City, CA 90210</a
             >
-            <p>
-              Email: <a href="mailto:info@bellacafe.com">info@bellacafe.com</a>
-            </p>
+            <p>Email: <a href="mailto:info@bellacafe.com">info@bellacafe.com</a></p>
             <p>Phone: <a href="tel:+11234567890">(123) 456-7890</a></p>
           </div>
         </address>
@@ -468,6 +297,6 @@
       </div>
     </footer>
 
-    <script src="./index.js"></script>
+    <script type="module" src="../dist/main.js"></script>
   </body>
 </html>
