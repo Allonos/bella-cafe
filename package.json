@@ -11,7 +11,8 @@
     "test:watch": "jest --watchAll",
     "lint": "eslint .",
     "format": "prettier --write --no-error-on-unmatched-pattern \"src/**/*.ts\" \"tests/**/*.ts\" \"*.html\" \"pages/*.html\" \"styles.css\" \"data/**/*.json\"",
-    "format:check": "prettier --check --no-error-on-unmatched-pattern \"src/**/*.ts\" \"tests/**/*.ts\" \"*.html\" \"pages/*.html\" \"styles.css\" \"data/**/*.json\""
+    "format:check": "prettier --check --no-error-on-unmatched-pattern \"src/**/*.ts\" \"tests/**/*.ts\" \"*.html\" \"pages/*.html\" \"styles.css\" \"data/**/*.json\"",
+    "prepare": "husky"
   },
   "repository": {
     "type": "git",
@@ -26,11 +27,20 @@
     "@types/jest": "^30.0.0",
     "eslint": "^10.17.0",
     "globals": "^17.15.0",
+    "husky": "^9.1.7",
     "jest": "^30.5.2",
     "jest-environment-jsdom": "^30.5.2",
+    "lint-staged": "^17.7.0",
     "prettier": "^3.10.3",
     "ts-jest": "^29.4.15",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.76.0"
+  },
+  "lint-staged": {
+    "*.ts": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{html,css,json}": "prettier --write"
   }
 }
