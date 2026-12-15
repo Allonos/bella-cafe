@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Sofia Martinez",
+    "role": "Head Chef",
+    "image": "staff1.jpeg",
+    "bio": "Trained in Barcelona, Sofia designs every seasonal menu and still plates the brunch rush herself."
+  },
+  {
+    "name": "James Chen",
+    "role": "Master Barista",
+    "image": "staff2.jpeg",
+    "bio": "A latte-art champion who roasts small batches every Monday and knows every regular by their order."
+  },
+  {
+    "name": "Emma Thompson",
+    "role": "Pastry Chef",
+    "image": "staff3.jpeg",
+    "bio": "Emma starts baking at 5am so the tiramisu and berry tarts are fresh when the doors open."
+  },
+  {
+    "name": "Marco Rossi",
+    "role": "Sous Chef",
+    "image": "staff4.jpeg",
+    "bio": "Marco runs the grill and brings his grandmother’s Italian recipes to the lunch menu."
+  }
+]
