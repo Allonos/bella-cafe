@@ -1,7 +1,20 @@
 import { isPageId, type PageId } from './types.js';
 import { initSidebar } from './ui/sidebar.js';
+import {
+  applyTheme,
+  getCurrentTheme,
+  getPreferredTheme,
+  initThemeToggle,
+  saveTheme,
+} from './ui/theme.js';
+import { initCookieBanner } from './ui/cookieBanner.js';
+import { initCartBadge } from './ui/cartBadge.js';
+import { initScrollEffects } from './ui/scrollEffects.js';
+import { initImageFadeIn } from './ui/images.js';
 import { initMenuPage } from './pages/menu.js';
 import { initContactPage } from './pages/contact.js';
+
+applyTheme(getPreferredTheme());
 
 function initPage(page: PageId): void {
   switch (page) {
@@ -27,5 +40,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const page: PageId = isPageId(requested) ? requested : 'home';
 
   initSidebar();
+  initThemeToggle();
+  initCookieBanner(() => saveTheme(getCurrentTheme()));
+  initCartBadge();
+  initScrollEffects();
+  initImageFadeIn();
   initPage(page);
+});
+
+window.addEventListener('load', () => {
+  document.documentElement.classList.remove('preload');
 });
