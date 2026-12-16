@@ -86,3 +86,19 @@ describe('Store', () => {
     expect(listener).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('Store same-tab updates', () => {
+  test('subscribers in the same tab are told about write and clear', () => {
+    const visits = new Store('visits', parseCount);
+    const listener = jest.fn();
+    const unsubscribe = visits.subscribe(listener);
+
+    visits.write(2);
+    visits.clear();
+    expect(listener.mock.calls).toEqual([[2], [0]]);
+
+    unsubscribe();
+    visits.write(5);
+    expect(listener).toHaveBeenCalledTimes(2);
+  });
+});

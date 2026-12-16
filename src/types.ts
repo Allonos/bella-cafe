@@ -45,3 +45,9 @@ export interface TeamMember {
   image: string;
   bio: string;
 }
+
+export type Theme = 'light' | 'dark';
+
+export type ToastType = 'info' | 'success' | 'error';
+
+export type CookieConsent = 'accepted' | 'declined';
