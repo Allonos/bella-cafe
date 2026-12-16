@@ -209,310 +209,70 @@
           <p class="section-subtitle">Discover our delicious offerings.</p>
         </div>
 
-        <div class="menu__tabs">
-          <button class="menu__tab menu__tab--active" data-tab="breakfast">Breakfast</button>
-          <button class="menu__tab" data-tab="lunch">Lunch</button>
-          <button class="menu__tab" data-tab="drinks">Drinks</button>
-          <button class="menu__tab" data-tab="desserts">Desserts</button>
+        <div class="menu__tabs" role="group" aria-label="Menu categories">
+          <button type="button" class="menu__tab menu__tab--active" data-tab="all">
+            All <span class="menu__tab-count" data-count="all"></span>
+          </button>
+          <button type="button" class="menu__tab" data-tab="breakfast">
+            Breakfast <span class="menu__tab-count" data-count="breakfast"></span>
+          </button>
+          <button type="button" class="menu__tab" data-tab="lunch">
+            Lunch <span class="menu__tab-count" data-count="lunch"></span>
+          </button>
+          <button type="button" class="menu__tab" data-tab="drinks">
+            Drinks <span class="menu__tab-count" data-count="drinks"></span>
+          </button>
+          <button type="button" class="menu__tab" data-tab="desserts">
+            Desserts <span class="menu__tab-count" data-count="desserts"></span>
+          </button>
         </div>
 
-        <div class="menu__grid" id="menuGrid">
-          <div class="menu-card" data-category="breakfast">
-            <div class="img-zoom-wrap">
-              <img
-                src="../assets/food1.jpg"
-                alt="Avocado Toast"
-                class="menu-card__img img-aspect-4-3"
-              />
-            </div>
-            <div class="menu-card__body">
-              <div class="menu-card__top">
-                <h3 class="menu-card__name">Avocado Toast</h3>
-                <span class="menu-card__price">$12.99</span>
-              </div>
-              <p class="menu-card__desc">
-                Smashed avocado on sourdough with cherry tomatoes and poached eggs.
-              </p>
-            </div>
-          </div>
+        <form class="menu__toolbar" id="menuToolbar" role="search">
+          <label class="menu__search">
+            <span class="sr-only">Search the menu</span>
+            <input
+              type="search"
+              id="menuSearch"
+              name="search"
+              placeholder="Search dishes… (press /)"
+              autocomplete="off"
+            />
+          </label>
+          <label class="menu__sort">
+            <span>Sort by</span>
+            <select id="menuSort" name="sort">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+              <option value="name-asc">Name: A to Z</option>
+              <option value="name-desc">Name: Z to A</option>
+            </select>
+          </label>
+          <label class="menu__favourites">
+            <input type="checkbox" id="favouritesOnly" name="favouritesOnly" />
+            <span>Favourites only</span>
+          </label>
+        </form>
 
-          <div class="menu-card" data-category="breakfast">
-            <div class="img-zoom-wrap">
-              <img
-                src="../assets/food2.jpg"
-                alt="French Toast"
-                class="menu-card__img img-aspect-4-3"
-              />
-            </div>
-            <div class="menu-card__body">
-              <div class="menu-card__top">
-                <h3 class="menu-card__name">French Toast</h3>
-                <span class="menu-card__price">$10.99</span>
-              </div>
-              <p class="menu-card__desc">
-                Brioche bread with fresh berries, maple syrup, and whipped cream.
-              </p>
-            </div>
-          </div>
+        <p class="menu__status" id="menuStatus" aria-live="polite"></p>
 
-          <div class="menu-card" data-category="breakfast">
-            <div class="img-zoom-wrap">
-              <img
-                src="../assets/food3.jpg"
-                alt="Breakfast Bowl"
-                class="menu-card__img img-aspect-4-3"
-              />
-            </div>
-            <div class="menu-card__body">
-              <div class="menu-card__top">
-                <h3 class="menu-card__name">Breakfast Bowl</h3>
-                <span class="menu-card__price">$11.99</span>
-              </div>
-              <p class="menu-card__desc">
-                Quinoa, roasted vegetables, soft-boiled egg, and tahini dressing.
-              </p>
-            </div>
-          </div>
+        <div class="menu__grid" id="menuGrid"></div>
+      </section>
 
-          <div class="menu-card" data-category="breakfast">
-            <div class="img-zoom-wrap">
-              <img
-                src="../assets/food4.jpg"
-                alt="Eggs Benedict"
-                class="menu-card__img img-aspect-4-3"
-              />
-            </div>
-            <div class="menu-card__body">
-              <div class="menu-card__top">
-                <h3 class="menu-card__name">Eggs Benedict</h3>
-                <span class="menu-card__price">$12.99</span>
-              </div>
-              <p class="menu-card__desc">
-                Poached eggs, Canadian bacon, hollandaise on English muffin.
-              </p>
-            </div>
-          </div>
-
-          <div class="menu-card" data-category="lunch">
-            <div class="img-zoom-wrap">
-              <img
-                src="../assets/lunch1.jpeg"
-                alt="Gourmet Burger"
-                class="menu-card__img img-aspect-4-3"
-              />
-            </div>
-            <div class="menu-card__body">
-              <div class="menu-card__top">
-                <h3 class="menu-card__name">Gourmet Burger</h3>
-                <span class="menu-card__price">$16.99</span>
-              </div>
-              <p class="menu-card__desc">
-                Grass-fed beef, aged cheddar, caramelized onions, special sauce.
-              </p>
-            </div>
-          </div>
-
-          <div class="menu-card" data-category="lunch">
-            <div class="img-zoom-wrap">
-              <img
-                src="../assets/lunch2.jpeg"
-                alt="Mediterranean Salad"
-                class="menu-card__img img-aspect-4-3"
-              />
-            </div>
-            <div class="menu-card__body">
-              <div class="menu-card__top">
-                <h3 class="menu-card__name">Mediterranean Salad</h3>
-                <span class="menu-card__price">$13.99</span>
-              </div>
-              <p class="menu-card__desc">
-                Mixed greens, feta, olives, cucumber, tomatoes, olive oil dressing.
-              </p>
-            </div>
-          </div>
-
-          <div class="menu-card" data-category="lunch">
-            <div class="img-zoom-wrap">
-              <img
-                src="../assets/lunch3.jpeg"
-                alt="Grilled Salmon"
-                class="menu-card__img img-aspect-4-3"
-              />
-            </div>
-            <div class="menu-card__body">
-              <div class="menu-card__top">
-                <h3 class="menu-card__name">Grilled Salmon</h3>
-                <span class="menu-card__price">$22.99</span>
-              </div>
-              <p class="menu-card__desc">
-                Atlantic salmon with roasted vegetables and lemon butter.
-              </p>
-            </div>
-          </div>
-
-          <div class="menu-card" data-category="lunch">
-            <div class="img-zoom-wrap">
-              <img
-                src="../assets/lunch4.jpeg"
-                alt="Club Sandwich"
-                class="menu-card__img img-aspect-4-3"
-              />
-            </div>
-            <div class="menu-card__body">
-              <div class="menu-card__top">
-                <h3 class="menu-card__name">Club Sandwich</h3>
-                <span class="menu-card__price">$14.99</span>
-              </div>
-              <p class="menu-card__desc">
-                Triple-decker with turkey, bacon, lettuce, tomato, mayo.
-              </p>
-            </div>
-          </div>
-
-          <div class="menu-card" data-category="drinks">
-            <div class="img-zoom-wrap">
-              <img
-                src="../assets/drinks1.jpeg"
-                alt="Cappuccino"
-                class="menu-card__img img-aspect-4-3"
-              />
-            </div>
-            <div class="menu-card__body">
-              <div class="menu-card__top">
-                <h3 class="menu-card__name">Cappuccino</h3>
-                <span class="menu-card__price">$4.99</span>
-              </div>
-              <p class="menu-card__desc">Espresso with steamed milk and rich foam.</p>
-            </div>
-          </div>
-
-          <div class="menu-card" data-category="drinks">
-            <div class="img-zoom-wrap">
-              <img
-                src="../assets/drinks2.jpeg"
-                alt="Caramel Latte"
-                class="menu-card__img img-aspect-4-3"
-              />
-            </div>
-            <div class="menu-card__body">
-              <div class="menu-card__top">
-                <h3 class="menu-card__name">Caramel Latte</h3>
-                <span class="menu-card__price">$5.99</span>
-              </div>
-              <p class="menu-card__desc">
-                Espresso, steamed milk, caramel syrup, topped with whipped cream.
-              </p>
-            </div>
-          </div>
-
-          <div class="menu-card" data-category="drinks">
-            <div class="img-zoom-wrap">
-              <img
-                src="../assets/drinks3.jpeg"
-                alt="Iced Mocha"
-                class="menu-card__img img-aspect-4-3"
-              />
-            </div>
-            <div class="menu-card__body">
-              <div class="menu-card__top">
-                <h3 class="menu-card__name">Iced Mocha</h3>
-                <span class="menu-card__price">$5.49</span>
-              </div>
-              <p class="menu-card__desc">Cold brew, chocolate, milk, and ice.</p>
-            </div>
-          </div>
-
-          <div class="menu-card" data-category="drinks">
-            <div class="img-zoom-wrap">
-              <img
-                src="../assets/drinks4.jpeg"
-                alt="Matcha Latte"
-                class="menu-card__img img-aspect-4-3"
-              />
-            </div>
-            <div class="menu-card__body">
-              <div class="menu-card__top">
-                <h3 class="menu-card__name">Matcha Latte</h3>
-                <span class="menu-card__price">$5.99</span>
-              </div>
-              <p class="menu-card__desc">Premium matcha powder with steamed milk.</p>
-            </div>
-          </div>
-
-          <div class="menu-card" data-category="desserts">
-            <div class="img-zoom-wrap">
-              <img
-                src="../assets/desserts1.jpeg"
-                alt="Tiramisu"
-                class="menu-card__img img-aspect-4-3"
-              />
-            </div>
-            <div class="menu-card__body">
-              <div class="menu-card__top">
-                <h3 class="menu-card__name">Tiramisu</h3>
-                <span class="menu-card__price">$7.99</span>
-              </div>
-              <p class="menu-card__desc">
-                Classic Italian dessert with espresso-soaked ladyfingers.
-              </p>
-            </div>
-          </div>
-
-          <div class="menu-card" data-category="desserts">
-            <div class="img-zoom-wrap">
-              <img
-                src="../assets/desserts2.jpeg"
-                alt="Chocolate Lava Cake"
-                class="menu-card__img img-aspect-4-3"
-              />
-            </div>
-            <div class="menu-card__body">
-              <div class="menu-card__top">
-                <h3 class="menu-card__name">Chocolate Lava Cake</h3>
-                <span class="menu-card__price">$8.99</span>
-              </div>
-              <p class="menu-card__desc">
-                Warm chocolate cake with molten center, vanilla ice cream.
-              </p>
-            </div>
-          </div>
-
-          <div class="menu-card" data-category="desserts">
-            <div class="img-zoom-wrap">
-              <img
-                src="../assets/desserts3.jpeg"
-                alt="Crème Brûlée"
-                class="menu-card__img img-aspect-4-3"
-              />
-            </div>
-            <div class="menu-card__body">
-              <div class="menu-card__top">
-                <h3 class="menu-card__name">Crème Brûlée</h3>
-                <span class="menu-card__price">$7.49</span>
-              </div>
-              <p class="menu-card__desc">Vanilla custard with caramelized sugar crust.</p>
-            </div>
-          </div>
-
-          <div class="menu-card" data-category="desserts">
-            <div class="img-zoom-wrap">
-              <img
-                src="../assets/desserts4.jpeg"
-                alt="Berry Tart"
-                class="menu-card__img img-aspect-4-3"
-              />
-            </div>
-            <div class="menu-card__body">
-              <div class="menu-card__top">
-                <h3 class="menu-card__name">Berry Tart</h3>
-                <span class="menu-card__price">$6.99</span>
-              </div>
-              <p class="menu-card__desc">
-                Buttery crust filled with pastry cream and fresh berries.
-              </p>
-            </div>
-          </div>
+      <section class="cart" id="cart" aria-labelledby="cartTitle">
+        <div class="cart__header">
+          <h2 class="cart__title" id="cartTitle">Your Order</h2>
+          <button type="button" class="cart__clear" id="cartClear">Clear</button>
         </div>
+        <p class="cart__empty" id="cartEmpty">Your cart is empty. Add something tasty!</p>
+        <ul class="cart__list" id="cartList" role="list"></ul>
+        <div class="cart__footer">
+          <span class="cart__total-label">Total</span>
+          <strong class="cart__total" id="cartTotal">$0.00</strong>
+        </div>
+        <button type="button" class="btn btn--primary cart__checkout" id="cartCheckout">
+          Place order
+        </button>
       </section>
     </main>
 

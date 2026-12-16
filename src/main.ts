@@ -12,14 +12,17 @@ import { initCartBadge } from './ui/cartBadge.js';
 import { initScrollEffects } from './ui/scrollEffects.js';
 import { initImageFadeIn } from './ui/images.js';
 import { initMenuPage } from './pages/menu.js';
+import { createPaths, type SitePaths } from './services/paths.js';
 import { initContactPage } from './pages/contact.js';
+
+const paths = createPaths(new URL('../', import.meta.url));
 
 applyTheme(getPreferredTheme());
 
-function initPage(page: PageId): void {
+function initPage(page: PageId, sitePaths: SitePaths): void {
   switch (page) {
     case 'menu':
-      initMenuPage();
+      initMenuPage(sitePaths);
       break;
     case 'contact':
       initContactPage();
@@ -45,7 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCartBadge();
   initScrollEffects();
   initImageFadeIn();
-  initPage(page);
+  initPage(page, paths);
 });
 
 window.addEventListener('load', () => {
