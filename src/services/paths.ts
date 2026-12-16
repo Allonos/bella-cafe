@@ -1,9 +1,11 @@
-const ROOT = new URL('../../', import.meta.url);
-
-export function dataUrl(file: string): string {
-  return new URL(`data/${file}`, ROOT).href;
+export interface SitePaths {
+  data(file: string): string;
+  asset(file: string): string;
 }
 
-export function assetUrl(file: string): string {
-  return new URL(`assets/${file}`, ROOT).href;
+export function createPaths(root: string | URL): SitePaths {
+  return {
+    data: (file) => new URL(`data/${file}`, root).href,
+    asset: (file) => new URL(`assets/${file}`, root).href,
+  };
 }

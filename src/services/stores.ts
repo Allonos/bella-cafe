@@ -1,4 +1,20 @@
 import { Cart } from '../models/Cart.js';
+import { Category, type CategoryFilter } from '../types.js';
+import { isNumberArray } from '../utils/guards.js';
 import { Store } from './storage.js';
 
+const CATEGORY_FILTERS: readonly string[] = ['all', ...Object.values(Category)];
+
+function parseCategoryFilter(raw: unknown): CategoryFilter {
+  return typeof raw === 'string' && CATEGORY_FILTERS.includes(raw)
+    ? (raw as CategoryFilter)
+    : 'all';
+}
+
 export const cartStore = new Store('bella-cafe:cart', Cart.fromJSON);
+
+export const favouritesStore = new Store('bella-cafe:favourites', (raw) =>
+  isNumberArray(raw) ? raw : []
+);
+
+export const menuTabStore = new Store('bella-cafe:menu-tab', parseCategoryFilter, sessionStorage);
