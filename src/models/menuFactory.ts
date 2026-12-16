@@ -1,14 +1,11 @@
 import { Category, type MenuItemData } from '../types.js';
+import { isRecord } from '../utils/guards.js';
 import { Dessert } from './Dessert.js';
 import { Drink } from './Drink.js';
 import { Food } from './Food.js';
 import type { MenuItem } from './MenuItem.js';
 
 const CATEGORIES: readonly string[] = Object.values(Category);
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
 
 function isOptionalBoolean(value: unknown): boolean {
   return value === undefined || typeof value === 'boolean';
