@@ -1,6 +1,6 @@
 import { Cart } from '../models/Cart.js';
 import { Category, type CategoryFilter } from '../types.js';
-import { isNumberArray } from '../utils/guards.js';
+import { isNumberArray, isStringRecord } from '../utils/guards.js';
 import { Store } from './storage.js';
 
 const CATEGORY_FILTERS: readonly string[] = ['all', ...Object.values(Category)];
@@ -26,5 +26,11 @@ export const visitsStore = new Store('bella-cafe:visits', (raw) =>
 export const visitCountedStore = new Store(
   'bella-cafe:visit-counted',
   (raw) => raw === true,
+  sessionStorage
+);
+
+export const contactDraftStore = new Store(
+  'bella-cafe:contact-draft',
+  (raw): Record<string, string> => (isStringRecord(raw) ? raw : {}),
   sessionStorage
 );

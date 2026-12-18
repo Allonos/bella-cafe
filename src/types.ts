@@ -53,3 +53,19 @@ export type ToastType = 'info' | 'success' | 'error';
 export type CookieConsent = 'accepted' | 'declined';
 
 export type PartOfDay = 'morning' | 'afternoon' | 'evening' | 'night';
+
+export type ContactReason = 'question' | 'reservation' | 'event' | 'feedback';
+
+export interface Reservation {
+  date: string;
+  time: string;
+  guests: number;
+}
+
+export interface ContactMessage {
+  name: string;
+  email: string;
+  reason: ContactReason;
+  message: string;
+  reservation?: Reservation;
+}

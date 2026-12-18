@@ -19,3 +19,25 @@ export function validate(value: string, ...validators: Validator[]): string | nu
   }
   return null;
 }
+
+export const minLength =
+  (min: number, message: string): Validator =>
+  (value) =>
+    value.trim().length >= min ? null : message;
+
+export const maxLength =
+  (max: number, message: string): Validator =>
+  (value) =>
+    value.length <= max ? null : message;
+
+export const sameAs =
+  (getOther: () => string, message: string): Validator =>
+  (value) =>
+    value.trim().toLowerCase() === getOther().trim().toLowerCase() ? null : message;
+
+export const inRange =
+  (min: number, max: number, message: string): Validator =>
+  (value) => {
+    const number = Number(value);
+    return Number.isInteger(number) && number >= min && number <= max ? null : message;
+  };
