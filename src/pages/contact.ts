@@ -287,6 +287,7 @@ export function initContactPage(now: Date = new Date()): void {
     } finally {
       submitButton.disabled = false;
       submitButton.textContent = 'Send Message';
+      status.focus();
     }
   });
 }

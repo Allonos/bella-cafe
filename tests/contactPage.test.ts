@@ -154,6 +154,7 @@ describe('contact form', () => {
       /^Thank you, Anna! Your table for 4 guests on Saturday, December 19 at 7:30 pm is requested \(RES-\w+\)/
     );
     expect(button.disabled).toBe(false);
+    expect(document.activeElement).toBe(status());
     expect(field('name').value).toBe('');
     expect(contactDraftStore.read()).toEqual({});
   });

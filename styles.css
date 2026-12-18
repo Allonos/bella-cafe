@@ -1063,6 +1063,15 @@ a.contact__info-text:hover {
   display: block;
 }
 
+.contact__status:focus,
+.cart__title:focus {
+  outline: none;
+}
+
+.contact__status {
+  scroll-margin-top: calc(var(--header-height) + 24px);
+}
+
 .contact__error {
   font-size: var(--text-xs);
   color: var(--color-danger);
