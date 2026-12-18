@@ -12,6 +12,7 @@ import { initCartBadge } from './ui/cartBadge.js';
 import { initScrollEffects } from './ui/scrollEffects.js';
 import { initImageFadeIn } from './ui/images.js';
 import { initAboutPage } from './pages/about.js';
+import { initGalleryPage } from './pages/gallery.js';
 import { initHomePage } from './pages/home.js';
 import { initMenuPage } from './pages/menu.js';
 import { createPaths, type SitePaths } from './services/paths.js';
@@ -36,6 +37,7 @@ function initPage(page: PageId, sitePaths: SitePaths): void {
       initContactPage();
       break;
     case 'gallery':
+      initGalleryPage();
       break;
     default: {
       const unreachable: never = page;
