@@ -2219,3 +2219,98 @@ a.contact__info-text:hover {
     right: calc(50% - 64px);
   }
 }
+
+.contact__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.contact__row--three {
+  grid-template-columns: 1.3fr 1fr 0.7fr;
+}
+
+.contact__form-group.is-focused .contact__label {
+  color: var(--color-gold-dark);
+}
+
+.contact__select {
+  appearance: auto;
+  cursor: pointer;
+}
+
+.contact__select option:disabled {
+  color: var(--color-beige-light);
+}
+
+.contact__reservation {
+  margin: 0 0 20px;
+  padding: 20px 20px 0;
+  border: 1.5px dashed var(--color-gold);
+  border-radius: var(--radius-lg);
+  background-color: var(--surface-muted);
+  animation: reservation-in 250ms ease both;
+}
+
+.contact__reservation[hidden] {
+  display: none;
+}
+
+@keyframes reservation-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+.contact__legend {
+  padding-inline: 8px;
+  color: var(--text-heading);
+  font-family: var(--font-heading);
+  font-size: var(--text-md);
+}
+
+.contact__hint {
+  color: var(--text-body);
+  font-size: var(--text-xs);
+}
+
+.contact__counter {
+  align-self: flex-end;
+  color: var(--text-body);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.contact__counter.is-near-limit {
+  color: var(--color-danger);
+  font-weight: var(--font-semi);
+}
+
+.contact__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.btn--submit:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.contact__status--error {
+  border-left: 4px solid var(--color-danger);
+}
+
+.contact__status:not(.contact__status--error).is-visible {
+  border-left: 4px solid var(--color-gold);
+}
+
+@media (max-width: 600px) {
+  .contact__row,
+  .contact__row--three {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}

@@ -334,51 +334,154 @@
             <form class="contact__form" id="contactForm" novalidate>
               <p id="form-status" class="contact__status" role="status" aria-live="polite"></p>
 
-              <div class="contact__form-group">
-                <label class="contact__label" for="contactName">
-                  Name <span aria-hidden="true">*</span>
-                  <span class="sr-only">(required)</span>
-                </label>
-                <input
-                  class="contact__input"
-                  type="text"
-                  id="contactName"
-                  name="name"
-                  placeholder="Your name"
-                />
-                <span class="contact__error" id="nameError"></span>
+              <div class="contact__row">
+                <div class="contact__form-group">
+                  <label class="contact__label" for="contact-name">
+                    Name <span aria-hidden="true">*</span>
+                    <span class="sr-only">(required)</span>
+                  </label>
+                  <input
+                    class="contact__input"
+                    type="text"
+                    id="contact-name"
+                    name="name"
+                    placeholder="Your name"
+                    autocomplete="name"
+                    aria-describedby="nameError"
+                  />
+                  <span class="contact__error" id="nameError"></span>
+                </div>
+                <div class="contact__form-group">
+                  <label class="contact__label" for="contact-email">
+                    Email <span aria-hidden="true">*</span>
+                    <span class="sr-only">(required)</span>
+                  </label>
+                  <input
+                    class="contact__input"
+                    type="email"
+                    id="contact-email"
+                    name="email"
+                    placeholder="your@email.com"
+                    autocomplete="email"
+                    aria-describedby="emailError"
+                  />
+                  <span class="contact__error" id="emailError"></span>
+                </div>
               </div>
 
               <div class="contact__form-group">
-                <label class="contact__label" for="contactEmail">
-                  Email <span aria-hidden="true">*</span>
+                <label class="contact__label" for="contact-confirmEmail">
+                  Confirm email <span aria-hidden="true">*</span>
                   <span class="sr-only">(required)</span>
                 </label>
                 <input
                   class="contact__input"
                   type="email"
-                  id="contactEmail"
-                  name="email"
-                  placeholder="your@email.com"
+                  id="contact-confirmEmail"
+                  name="confirmEmail"
+                  placeholder="Type your email again"
+                  autocomplete="off"
+                  aria-describedby="confirmEmailHint confirmEmailError"
                 />
-                <span class="contact__error" id="emailError"></span>
+                <span class="contact__hint" id="confirmEmailHint"
+                  >Please type it again, pasting is turned off for this field.</span
+                >
+                <span class="contact__error" id="confirmEmailError"></span>
               </div>
 
               <div class="contact__form-group">
-                <label class="contact__label" for="contactMessage">
+                <label class="contact__label" for="contact-reason">
+                  Reason <span aria-hidden="true">*</span>
+                  <span class="sr-only">(required)</span>
+                </label>
+                <select
+                  class="contact__input contact__select"
+                  id="contact-reason"
+                  name="reason"
+                  aria-describedby="reasonError"
+                >
+                  <option value="">Choose a reason…</option>
+                  <option value="question">General question</option>
+                  <option value="reservation">Table reservation</option>
+                  <option value="event">Event or catering</option>
+                  <option value="feedback">Feedback</option>
+                </select>
+                <span class="contact__error" id="reasonError"></span>
+              </div>
+
+              <fieldset class="contact__reservation" id="reservationFields" hidden disabled>
+                <legend class="contact__legend">Reservation details</legend>
+                <div class="contact__row contact__row--three">
+                  <div class="contact__form-group">
+                    <label class="contact__label" for="contact-date">
+                      Date <span aria-hidden="true">*</span>
+                      <span class="sr-only">(required)</span>
+                    </label>
+                    <input
+                      class="contact__input"
+                      type="date"
+                      id="contact-date"
+                      name="date"
+                      aria-describedby="dateError"
+                    />
+                    <span class="contact__error" id="dateError"></span>
+                  </div>
+                  <div class="contact__form-group">
+                    <label class="contact__label" for="contact-time">
+                      Time <span aria-hidden="true">*</span>
+                      <span class="sr-only">(required)</span>
+                    </label>
+                    <select
+                      class="contact__input contact__select"
+                      id="contact-time"
+                      name="time"
+                      aria-describedby="timeError"
+                    >
+                      <option value="">Choose…</option>
+                    </select>
+                    <span class="contact__error" id="timeError"></span>
+                  </div>
+                  <div class="contact__form-group">
+                    <label class="contact__label" for="contact-guests">
+                      Guests <span aria-hidden="true">*</span>
+                      <span class="sr-only">(required)</span>
+                    </label>
+                    <input
+                      class="contact__input"
+                      type="number"
+                      id="contact-guests"
+                      name="guests"
+                      min="1"
+                      max="12"
+                      placeholder="2"
+                      aria-describedby="guestsError"
+                    />
+                    <span class="contact__error" id="guestsError"></span>
+                  </div>
+                </div>
+              </fieldset>
+
+              <div class="contact__form-group">
+                <label class="contact__label" for="contact-message">
                   Message <span aria-hidden="true">*</span>
                   <span class="sr-only">(required)</span>
                 </label>
                 <textarea
                   class="contact__input contact__textarea"
-                  id="contactMessage"
+                  id="contact-message"
                   name="message"
+                  maxlength="500"
                   placeholder="Write your message..."
+                  aria-describedby="messageCounter messageError"
                 ></textarea>
+                <span class="contact__counter" id="messageCounter">0 / 500</span>
                 <span class="contact__error" id="messageError"></span>
               </div>
 
-              <button type="submit" class="btn btn--primary btn--submit">Send Message</button>
+              <div class="contact__actions">
+                <button type="submit" class="btn btn--primary btn--submit">Send Message</button>
+                <span class="contact__hint">or press Ctrl / ⌘ + Enter</span>
+              </div>
             </form>
           </section>
         </div>

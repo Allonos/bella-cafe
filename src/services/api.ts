@@ -1,7 +1,7 @@
 import type { MenuItem } from '../models/MenuItem.js';
 import { parseMenu } from '../models/menuFactory.js';
 import { parseTeam } from '../models/team.js';
-import type { TeamMember } from '../types.js';
+import type { ContactMessage, TeamMember } from '../types.js';
 
 export class HttpError extends Error {
   readonly status: number;
@@ -43,4 +43,10 @@ export function preloadImage(src: string): Promise<HTMLImageElement> {
     image.addEventListener('error', () => reject(new Error(`Could not load image: ${src}`)));
     image.src = src;
   });
+}
+
+export async function sendContactMessage(message: ContactMessage, latency = 1200): Promise<string> {
+  await delay(latency);
+  const reference = Date.now().toString(36).slice(-5).toUpperCase();
+  return `${message.reservation ? 'RES' : 'MSG'}-${reference}`;
 }
