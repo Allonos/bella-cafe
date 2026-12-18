@@ -6,7 +6,8 @@
     "ignoreDeprecations": "6.0",
     "rootDir": "..",
     "noEmit": true,
-    "types": ["jest"]
+    "types": ["jest", "node"],
+    "resolveJsonModule": true
   },
-  "include": ["**/*.ts", "../src/**/*.ts"]
+  "include": ["**/*.ts"]
 }

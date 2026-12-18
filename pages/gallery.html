@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="preload">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -61,6 +61,76 @@
           <li><a href="contact.html" class="header__nav-link">Contact</a></li>
         </ul>
       </nav>
+      <div class="header__actions">
+        <button
+          type="button"
+          class="icon-button theme-toggle"
+          id="themeToggle"
+          aria-pressed="false"
+          aria-label="Switch to dark theme"
+        >
+          <svg
+            class="theme-toggle__moon"
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <svg
+            class="theme-toggle__sun"
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" />
+            <path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+        </button>
+        <a href="menu.html#cart" class="icon-button header__cart" aria-label="Cart is empty">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+            <path d="M3 6h18" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span class="header__cart-count" id="cartCount" hidden>0</span>
+        </a>
+      </div>
     </header>
 
     <div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
@@ -136,34 +206,68 @@
       <section class="gallery">
         <div class="section__header">
           <h2 class="section__title">Our Gallery</h2>
-          <p class="section__subtitle">A glimpse into the Bella Café experience</p>
+          <p class="section__subtitle">
+            A glimpse into the Bella Café experience. Click a photo to see it bigger.
+          </p>
         </div>
 
-        <div class="gallery__grid">
-          <div class="gallery__item img-zoom-wrap">
+        <div class="gallery__grid" id="galleryGrid">
+          <button
+            type="button"
+            class="gallery__item img-zoom-wrap"
+            aria-label="Open photo: Avocado Toast"
+          >
             <img src="../assets/food1.jpg" alt="Avocado Toast" />
-          </div>
-          <div class="gallery__item gallery__item--wide img-zoom-wrap">
+          </button>
+          <button
+            type="button"
+            class="gallery__item gallery__item--wide img-zoom-wrap"
+            aria-label="Open photo: Café interior"
+          >
             <img src="../assets/ourStoryImg.jpeg" alt="Café interior" />
-          </div>
-          <div class="gallery__item gallery__item--wide img-zoom-wrap">
+          </button>
+          <button
+            type="button"
+            class="gallery__item gallery__item--wide img-zoom-wrap"
+            aria-label="Open photo: Café atmosphere"
+          >
             <img src="../assets/photo2.jpeg" alt="Café atmosphere" />
-          </div>
-          <div class="gallery__item img-zoom-wrap">
+          </button>
+          <button
+            type="button"
+            class="gallery__item img-zoom-wrap"
+            aria-label="Open photo: Iced Mocha"
+          >
             <img src="../assets/drinks3.jpeg" alt="Iced Mocha" />
-          </div>
-          <div class="gallery__item img-zoom-wrap">
+          </button>
+          <button
+            type="button"
+            class="gallery__item img-zoom-wrap"
+            aria-label="Open photo: Matcha Latte"
+          >
             <img src="../assets/drinks4.jpeg" alt="Matcha Latte" />
-          </div>
-          <div class="gallery__item gallery__item--wide img-zoom-wrap">
+          </button>
+          <button
+            type="button"
+            class="gallery__item gallery__item--wide img-zoom-wrap"
+            aria-label="Open photo: Breakfast Bowl"
+          >
             <img src="../assets/food3.jpg" alt="Breakfast Bowl" />
-          </div>
-          <div class="gallery__item gallery__item--wide img-zoom-wrap">
+          </button>
+          <button
+            type="button"
+            class="gallery__item gallery__item--wide img-zoom-wrap"
+            aria-label="Open photo: Eggs Benedict"
+          >
             <img src="../assets/food4.jpg" alt="Eggs Benedict" />
-          </div>
-          <div class="gallery__item img-zoom-wrap">
+          </button>
+          <button
+            type="button"
+            class="gallery__item img-zoom-wrap"
+            aria-label="Open photo: Crème Brûlée"
+          >
             <img src="../assets/desserts3.jpeg" alt="Crème Brûlée" />
-          </div>
+          </button>
         </div>
       </section>
     </main>

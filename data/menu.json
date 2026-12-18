@@ -1,0 +1,146 @@
+[
+  {
+    "id": 1,
+    "name": "Avocado Toast",
+    "category": "breakfast",
+    "price": 12.99,
+    "description": "Smashed avocado on sourdough with cherry tomatoes and poached eggs.",
+    "image": "food1.jpg",
+    "vegetarian": true
+  },
+  {
+    "id": 2,
+    "name": "French Toast",
+    "category": "breakfast",
+    "price": 10.99,
+    "description": "Brioche bread with fresh berries, maple syrup, and whipped cream.",
+    "image": "food2.jpg",
+    "vegetarian": true
+  },
+  {
+    "id": 3,
+    "name": "Breakfast Bowl",
+    "category": "breakfast",
+    "price": 11.99,
+    "description": "Quinoa, roasted vegetables, soft-boiled egg, and tahini dressing.",
+    "image": "food3.jpg",
+    "vegetarian": true
+  },
+  {
+    "id": 4,
+    "name": "Eggs Benedict",
+    "category": "breakfast",
+    "price": 12.99,
+    "description": "Poached eggs, Canadian bacon, hollandaise on English muffin.",
+    "image": "food4.jpg",
+    "vegetarian": false
+  },
+  {
+    "id": 5,
+    "name": "Gourmet Burger",
+    "category": "lunch",
+    "price": 16.99,
+    "description": "Grass-fed beef, aged cheddar, caramelized onions, special sauce.",
+    "image": "lunch1.jpeg",
+    "vegetarian": false
+  },
+  {
+    "id": 6,
+    "name": "Mediterranean Salad",
+    "category": "lunch",
+    "price": 13.99,
+    "description": "Mixed greens, feta, olives, cucumber, tomatoes, olive oil dressing.",
+    "image": "lunch2.jpeg",
+    "vegetarian": true
+  },
+  {
+    "id": 7,
+    "name": "Grilled Salmon",
+    "category": "lunch",
+    "price": 22.99,
+    "description": "Atlantic salmon with roasted vegetables and lemon butter.",
+    "image": "lunch3.jpeg",
+    "vegetarian": false
+  },
+  {
+    "id": 8,
+    "name": "Club Sandwich",
+    "category": "lunch",
+    "price": 14.99,
+    "description": "Triple-decker with turkey, bacon, lettuce, tomato, mayo.",
+    "image": "lunch4.jpeg",
+    "vegetarian": false
+  },
+  {
+    "id": 9,
+    "name": "Cappuccino",
+    "category": "drinks",
+    "price": 4.99,
+    "description": "Espresso with steamed milk and rich foam.",
+    "image": "drinks1.jpeg",
+    "hot": true
+  },
+  {
+    "id": 10,
+    "name": "Caramel Latte",
+    "category": "drinks",
+    "price": 5.99,
+    "description": "Espresso, steamed milk, caramel syrup, topped with whipped cream.",
+    "image": "drinks2.jpeg",
+    "hot": true
+  },
+  {
+    "id": 11,
+    "name": "Iced Mocha",
+    "category": "drinks",
+    "price": 5.49,
+    "description": "Cold brew, chocolate, milk, and ice.",
+    "image": "drinks3.jpeg",
+    "hot": false
+  },
+  {
+    "id": 12,
+    "name": "Matcha Latte",
+    "category": "drinks",
+    "price": 5.99,
+    "description": "Premium matcha powder with steamed milk.",
+    "image": "drinks4.jpeg",
+    "hot": true
+  },
+  {
+    "id": 13,
+    "name": "Tiramisu",
+    "category": "desserts",
+    "price": 7.99,
+    "description": "Classic Italian dessert with espresso-soaked ladyfingers.",
+    "image": "desserts1.jpeg",
+    "glutenFree": false
+  },
+  {
+    "id": 14,
+    "name": "Chocolate Lava Cake",
+    "category": "desserts",
+    "price": 8.99,
+    "description": "Warm chocolate cake with molten center, vanilla ice cream.",
+    "image": "desserts2.jpeg",
+    "glutenFree": false
+  },
+  {
+    "id": 15,
+    "name": "Crème Brûlée",
+    "category": "desserts",
+    "price": 7.49,
+    "description": "Vanilla custard with caramelized sugar crust.",
+    "image": "desserts3.jpeg",
+    "glutenFree": true
+  },
+  {
+    "id": 16,
+    "name": "Berry Tart",
+    "category": "desserts",
+    "price": 6.99,
+    "description": "Buttery crust filled with pastry cream and fresh berries.",
+    "image": "desserts4.jpeg",
+    "glutenFree": false
+  }
+]
