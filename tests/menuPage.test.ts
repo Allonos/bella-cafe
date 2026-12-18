@@ -131,6 +131,23 @@ describe('menu page', () => {
     expect(cartStore.read().isEmpty).toBe(true);
   });
 
+  test('keyboard focus stays in the cart after +, − and ×', () => {
+    click('[data-action="add"]', card('Cappuccino'));
+    click('[data-action="add"]', card('Tiramisu'));
+    const button = (id: number, action: string): HTMLElement =>
+      document.querySelector(`.cart-item[data-id="${id}"] [data-action="${action}"]`)!;
+
+    button(9, 'increase').focus();
+    button(9, 'increase').click();
+    expect(document.activeElement).toBe(button(9, 'increase'));
+
+    button(9, 'remove').click();
+    expect(document.activeElement).toBe(button(13, 'decrease'));
+
+    button(13, 'decrease').click();
+    expect(document.activeElement).toBe(document.getElementById('cartTitle'));
+  });
+
   test('Place order waits, then empties the cart', async () => {
     click('[data-action="add"]', card('Berry Tart'));
     const checkout = document.getElementById('cartCheckout') as HTMLButtonElement;

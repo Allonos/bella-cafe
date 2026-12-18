@@ -282,6 +282,14 @@ export function initMenuPage(paths: SitePaths): void {
     if (item) toggleFavourite(item);
   });
 
+  const restoreCartFocus = (id: number, action: string): void => {
+    const sameButton = cartList.querySelector<HTMLElement>(
+      `.cart-item[data-id="${id}"] [data-action="${action}"]`
+    );
+    const firstButton = cartList.querySelector<HTMLElement>('[data-action]');
+    (sameButton ?? firstButton ?? document.getElementById('cartTitle'))?.focus();
+  };
+
   cartList.addEventListener('click', (event) => {
     const button = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-action]');
     const row = button?.closest<HTMLElement>('.cart-item');
@@ -302,6 +310,7 @@ export function initMenuPage(paths: SitePaths): void {
         break;
     }
     cartStore.write(cart);
+    restoreCartFocus(id, button.dataset.action ?? '');
   });
 
   cartClear.addEventListener('click', () => {
