@@ -11,6 +11,8 @@ import { initCookieBanner } from './ui/cookieBanner.js';
 import { initCartBadge } from './ui/cartBadge.js';
 import { initScrollEffects } from './ui/scrollEffects.js';
 import { initImageFadeIn } from './ui/images.js';
+import { initAboutPage } from './pages/about.js';
+import { initHomePage } from './pages/home.js';
 import { initMenuPage } from './pages/menu.js';
 import { createPaths, type SitePaths } from './services/paths.js';
 import { initContactPage } from './pages/contact.js';
@@ -21,14 +23,18 @@ applyTheme(getPreferredTheme());
 
 function initPage(page: PageId, sitePaths: SitePaths): void {
   switch (page) {
+    case 'home':
+      initHomePage(sitePaths);
+      break;
     case 'menu':
       initMenuPage(sitePaths);
+      break;
+    case 'about':
+      void initAboutPage(sitePaths);
       break;
     case 'contact':
       initContactPage();
       break;
-    case 'home':
-    case 'about':
     case 'gallery':
       break;
     default: {

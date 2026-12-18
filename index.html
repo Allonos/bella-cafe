@@ -205,8 +205,10 @@
     <main>
       <section class="hero">
         <div class="hero__content">
+          <p class="hero__greeting" id="greeting"></p>
           <h2 class="hero__title">Welcome to Bella Café</h2>
           <p class="hero__subtitle">Where every cup tells a story</p>
+          <p class="hero__visits" id="visitCount"></p>
           <a href="pages/gallery.html" class="btn btn--primary">See Our Gallery</a>
         </div>
       </section>
@@ -296,6 +298,16 @@
               Recognized for excellence in taste, service, and unforgettable experiences
             </p>
           </div>
+        </div>
+      </section>
+
+      <section class="special" aria-labelledby="specialTitle">
+        <div class="section__header">
+          <h2 class="section__title" id="specialTitle">Today's Special</h2>
+          <p class="section__subtitle">Our chef picks a different dish every day.</p>
+        </div>
+        <div class="special__container is-loading" id="todaySpecial" aria-busy="true">
+          <p class="special__message">Finding today's special…</p>
         </div>
       </section>
 

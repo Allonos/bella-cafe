@@ -1,5 +1,6 @@
 import { MenuItem } from '../models/MenuItem.js';
 import type { Category, CategoryFilter, MenuQuery, SortOption } from '../types.js';
+import { dayOfYear } from './time.js';
 
 export function filterByCategory(items: readonly MenuItem[], category: CategoryFilter): MenuItem[] {
   if (category === 'all') return [...items];
@@ -41,4 +42,9 @@ export function countByCategory(items: readonly MenuItem[]): Partial<Record<Cate
     counts[item.category] = (counts[item.category] ?? 0) + 1;
     return counts;
   }, {});
+}
+
+export function pickDailySpecial(items: readonly MenuItem[], date: Date): MenuItem | undefined {
+  if (items.length === 0) return undefined;
+  return items[dayOfYear(date) % items.length];
 }
