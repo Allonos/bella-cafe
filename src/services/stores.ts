@@ -18,3 +18,13 @@ export const favouritesStore = new Store('bella-cafe:favourites', (raw) =>
 );
 
 export const menuTabStore = new Store('bella-cafe:menu-tab', parseCategoryFilter, sessionStorage);
+
+export const visitsStore = new Store('bella-cafe:visits', (raw) =>
+  typeof raw === 'number' && Number.isInteger(raw) && raw > 0 ? raw : 0
+);
+
+export const visitCountedStore = new Store(
+  'bella-cafe:visit-counted',
+  (raw) => raw === true,
+  sessionStorage
+);

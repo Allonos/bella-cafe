@@ -4,6 +4,7 @@ import {
   applyMenuQuery,
   countByCategory,
   filterByCategory,
+  pickDailySpecial,
   searchItems,
   sortItems,
 } from '../src/utils/menuFilters.js';
@@ -57,5 +58,16 @@ describe('menu filters', () => {
       drinks: 4,
       desserts: 4,
     });
+  });
+
+  test('pickDailySpecial picks the same dish all day and a new one tomorrow', () => {
+    const morning = pickDailySpecial(menu, new Date(2026, 0, 1, 8));
+    const evening = pickDailySpecial(menu, new Date(2026, 0, 1, 21));
+    const tomorrow = pickDailySpecial(menu, new Date(2026, 0, 2, 8));
+
+    expect(morning?.title).toBe('French Toast');
+    expect(evening).toBe(morning);
+    expect(tomorrow?.title).toBe('Breakfast Bowl');
+    expect(pickDailySpecial([], new Date())).toBeUndefined();
   });
 });
